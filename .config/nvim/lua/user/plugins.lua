@@ -9,6 +9,10 @@ local plugins = {
 		config = opts('blink'),
 		opts_extend = { "sources.default" }
 	},
+	{ 
+		'mfussenegger/nvim-lint', 
+		config = function() conf('nvim-lint') end
+	},
 	{
 	  "ibhagwan/fzf-lua",
 	  config = opts('fzf-lua'),
@@ -67,6 +71,15 @@ local plugins = {
 	{
 		'norcalli/nvim-colorizer.lua',
 		cmd = 'ColorizerToggle'
+	},
+	{
+	  "iamcco/markdown-preview.nvim",
+	  cmd = { "MarkdownPreviewToggle", "MarkdownPreview", "MarkdownPreviewStop" },
+	  build = "cd app && npm install",
+	  init = function()
+		vim.g.mkdp_filetypes = { "markdown" }
+	  end,
+	  ft = { "markdown" },
 	},
 }
 

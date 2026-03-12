@@ -1,28 +1,19 @@
 vim.lsp.config['solidity'] = {
 	-- Command and arguments to start the server.
-	cmd = { 'solidity-language-server', '--stdio' },
+	cmd = { 'solidity-language-server', '--stdio', '--verbose' },
 
 	-- Filetypes to automatically attach to.
 	filetypes = { 'solidity' },
 
-	-- Sets the "root directory" to the parent directory of the file in the
-	-- current buffer that contains either a ".luarc.json" or a
-	-- ".luarc.jsonc" file. Files that share a root directory will reuse
-	-- the connection to the same LSP server.
-	root_markers = { '.git/' },
+	root_markers = { '.git/', 'brownie-config.yaml' },
 
-	-- Specific settings to send to the server. The schema for this is
-	-- defined by the server. For example the schema for lua-language-server
-	-- can be found here https://raw.githubusercontent.com/LuaLS/vscode-lua/master/setting/schema.json
-	-- settings = {
-	--   Lua = {
-	-- 	runtime = {
-	-- 	  version = 'LuaJIT',
-	-- 	},
-	-- 	diagnostics = {
-	-- 		globals = {'vim'},
-	-- 	}
-	--   }
-	-- }
+	settings = {
+		solidity = {
+		  -- Optional: Customize settings for solidity-ls
+		  includePaths = { "./contracts" }, -- Paths for imports
+		  remappings = { ["@chainlink/"] = "./build/contracts/dependencies/smartcontractkit/chainlink-evm@0.3.3/" }, -- Remappings for libraries
+		  solcVersion = "0.8.20", -- Specify Solidity compiler version
+		},
+	  },
 }
 vim.lsp.enable('solidity')
